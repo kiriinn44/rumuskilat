@@ -16,63 +16,6 @@ st.markdown(
         background: #1e293b;
         color: #e2e8f0;
     }
-    [data-testid="stAppViewContainer"] h1,
-    [data-testid="stAppViewContainer"] h2,
-    [data-testid="stAppViewContainer"] h3,
-    [data-testid="stAppViewContainer"] p,
-    [data-testid="stAppViewContainer"] label {
-        color: #e2e8f0;
-    }
-    [data-baseweb="select"] > div {
-        background-color: #1e293b !important;
-        border-color: #475569 !important;
-    }
-    [data-baseweb="select"] * {
-        color: #f1f5f9 !important;
-    }
-    div[data-baseweb="menu"] > ul,
-    div[data-baseweb="popover"] div[data-baseweb="menu"] ul,
-    [data-testid="stSelectboxVirtualDropdown"] ul,
-    [data-testid="stSelectboxVirtualDropdown"] li,
-    div[role="listbox"] > div,
-    div[role="option"],
-    div[data-baseweb="menu"] li,
-    div[data-baseweb="menu"] div {
-        background-color: #1E293B !important;
-        color: #F1F5F9 !important;
-    }
-    div[data-baseweb="menu"] li:hover,
-    div[data-baseweb="menu"] div:hover,
-    [data-testid="stSelectboxVirtualDropdown"] *:hover,
-    div[data-baseweb="menu"] li:focus,
-    div[data-baseweb="menu"] div:focus,
-    [data-testid="stSelectboxVirtualDropdown"] *:focus,
-    div[role="listbox"] > div:hover,
-    div[role="listbox"] > div:focus,
-    div[role="option"]:hover,
-    div[role="option"]:focus,
-    div[role="option"][aria-selected="true"],
-    [data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"],
-    div[data-baseweb="menu"] li[aria-selected="true"],
-    div[data-baseweb="menu"] div[aria-selected="true"],
-    div[role="listbox"] > div[aria-selected="true"] {
-        background-color: #2E3D52 !important;
-        border-radius: 8px !important;
-        color: #F1F5F9 !important;
-    }
-    div[data-baseweb="menu"] li:hover *,
-    div[data-baseweb="menu"] div:hover *,
-    [data-testid="stSelectboxVirtualDropdown"] *:hover *,
-    div[data-baseweb="menu"] li:focus *,
-    div[data-baseweb="menu"] div:focus *,
-    [data-testid="stSelectboxVirtualDropdown"] *:focus *,
-    div[role="option"][aria-selected="true"] *,
-    [data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"] *,
-    div[data-baseweb="menu"] li[aria-selected="true"] *,
-    div[data-baseweb="menu"] div[aria-selected="true"] *,
-    div[role="listbox"] > div[aria-selected="true"] * {
-        color: #F1F5F9 !important;
-    }
     [data-testid="stSidebar"] {
         background: #101a2d;
     }
@@ -99,30 +42,6 @@ st.markdown(
     [data-testid="stSidebar"] .stButton button:hover {
         background: #2E3D52;
         border-color: #82aaff;
-    }
-    .welcome-card {
-        padding: 2rem;
-        border: 1px solid #3b4b62;
-        border-radius: 16px;
-        background: #293548;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-    }
-    .welcome-eyebrow {
-        color: #4263eb;
-        font-size: 0.85rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-    .welcome-card h1 {
-        margin: 0.4rem 0;
-        color: #f8fafc;
-        font-size: clamp(2rem, 5vw, 3.2rem);
-    }
-    .welcome-card p {
-        margin-bottom: 0;
-        color: #cbd5e1;
-        font-size: 1.05rem;
     }
     </style>
     """,
