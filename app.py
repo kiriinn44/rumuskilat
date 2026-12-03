@@ -11,9 +11,17 @@ st.set_page_config(page_title="RumusKilat", page_icon="⚡", layout="wide")
 st.markdown(
     """
     <style>
-    .stApp {
-        background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
-        color: #172033;
+    .stApp,
+    [data-testid="stAppViewContainer"] {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3,
+    [data-testid="stAppViewContainer"] p,
+    [data-testid="stAppViewContainer"] label {
+        color: #e2e8f0;
     }
     [data-testid="stSidebar"] {
         background: #101a2d;
@@ -44,10 +52,10 @@ st.markdown(
     }
     .welcome-card {
         padding: 2rem;
-        border: 1px solid #dce6f5;
+        border: 1px solid #3b4b62;
         border-radius: 20px;
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: 0 16px 40px rgba(34, 57, 91, 0.08);
+        background: #293548;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
     }
     .welcome-eyebrow {
         color: #4263eb;
@@ -58,12 +66,12 @@ st.markdown(
     }
     .welcome-card h1 {
         margin: 0.4rem 0;
-        color: #172033;
+        color: #f8fafc;
         font-size: clamp(2rem, 5vw, 3.2rem);
     }
     .welcome-card p {
         margin-bottom: 0;
-        color: #56657d;
+        color: #cbd5e1;
         font-size: 1.05rem;
     }
     </style>
