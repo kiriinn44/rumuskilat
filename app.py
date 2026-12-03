@@ -30,34 +30,48 @@ st.markdown(
     [data-baseweb="select"] * {
         color: #f1f5f9 !important;
     }
-    [data-baseweb="popover"],
-    [data-baseweb="menu"],
-    [role="listbox"] {
-        background-color: #1e293b !important;
-        color: #f1f5f9 !important;
+    div[data-baseweb="menu"] > ul,
+    div[data-baseweb="popover"] div[data-baseweb="menu"] ul,
+    [data-testid="stSelectboxVirtualDropdown"] ul,
+    [data-testid="stSelectboxVirtualDropdown"] li,
+    div[role="listbox"] > div,
+    div[role="option"],
+    div[data-baseweb="menu"] li,
+    div[data-baseweb="menu"] div {
+        background-color: #1E293B !important;
+        color: #F1F5F9 !important;
     }
-    [role="listbox"] [role="option"] {
-        background-color: #1e293b !important;
-        color: #f1f5f9 !important;
-    }
-    li[role="option"]:hover,
-    li[role="option"]:focus,
+    div[data-baseweb="menu"] li:hover,
+    div[data-baseweb="menu"] div:hover,
+    [data-testid="stSelectboxVirtualDropdown"] *:hover,
+    div[data-baseweb="menu"] li:focus,
+    div[data-baseweb="menu"] div:focus,
+    [data-testid="stSelectboxVirtualDropdown"] *:focus,
+    div[role="listbox"] > div:hover,
+    div[role="listbox"] > div:focus,
     div[role="option"]:hover,
-    ul[data-testid="stSelectboxVirtualDropdown"] li:hover,
-    [role="listbox"] [role="option"]:hover,
-    [role="listbox"] [role="option"]:focus,
-    [role="listbox"] [role="option"][aria-selected="true"] {
-        background-color: #334155 !important;
-        color: #f1f5f9 !important;
+    div[role="option"]:focus,
+    div[role="option"][aria-selected="true"],
+    [data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"],
+    div[data-baseweb="menu"] li[aria-selected="true"],
+    div[data-baseweb="menu"] div[aria-selected="true"],
+    div[role="listbox"] > div[aria-selected="true"] {
+        background-color: #2E3D52 !important;
+        border-radius: 8px !important;
+        color: #F1F5F9 !important;
     }
-    li[role="option"]:hover *,
-    li[role="option"]:focus *,
-    div[role="option"]:hover *,
-    ul[data-testid="stSelectboxVirtualDropdown"] li:hover *,
-    [role="listbox"] [role="option"]:hover *,
-    [role="listbox"] [role="option"]:focus *,
-    [role="listbox"] [role="option"][aria-selected="true"] * {
-        color: #f1f5f9 !important;
+    div[data-baseweb="menu"] li:hover *,
+    div[data-baseweb="menu"] div:hover *,
+    [data-testid="stSelectboxVirtualDropdown"] *:hover *,
+    div[data-baseweb="menu"] li:focus *,
+    div[data-baseweb="menu"] div:focus *,
+    [data-testid="stSelectboxVirtualDropdown"] *:focus *,
+    div[role="option"][aria-selected="true"] *,
+    [data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"] *,
+    div[data-baseweb="menu"] li[aria-selected="true"] *,
+    div[data-baseweb="menu"] div[aria-selected="true"] *,
+    div[role="listbox"] > div[aria-selected="true"] * {
+        color: #F1F5F9 !important;
     }
     [data-testid="stSidebar"] {
         background: #101a2d;
@@ -83,7 +97,7 @@ st.markdown(
         transition: background 150ms ease, border-color 150ms ease;
     }
     [data-testid="stSidebar"] .stButton button:hover {
-        background: #30486d;
+        background: #2E3D52;
         border-color: #82aaff;
     }
     .welcome-card {
