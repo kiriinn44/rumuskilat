@@ -32,7 +32,7 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stExpander"] {
         background: #1a2840;
         border: 1px solid #2a3b59;
-        border-radius: 12px;
+        border-radius: 16px;
         margin-bottom: 10px;
     }
     [data-testid="stSidebar"] [data-testid="stExpander"] summary {
@@ -41,7 +41,7 @@ st.markdown(
     [data-testid="stSidebar"] .stButton button {
         width: 100%;
         border: 1px solid #354968;
-        border-radius: 9px;
+        border-radius: 12px;
         background: #22334f;
         text-align: left;
         transition: background 150ms ease, border-color 150ms ease;
@@ -53,7 +53,7 @@ st.markdown(
     .welcome-card {
         padding: 2rem;
         border: 1px solid #3b4b62;
-        border-radius: 20px;
+        border-radius: 16px;
         background: #293548;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
     }
