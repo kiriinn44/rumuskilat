@@ -40,9 +40,23 @@ st.markdown(
         background-color: #1e293b !important;
         color: #f1f5f9 !important;
     }
+    li[role="option"]:hover,
+    li[role="option"]:focus,
+    div[role="option"]:hover,
+    ul[data-testid="stSelectboxVirtualDropdown"] li:hover,
     [role="listbox"] [role="option"]:hover,
+    [role="listbox"] [role="option"]:focus,
     [role="listbox"] [role="option"][aria-selected="true"] {
         background-color: #334155 !important;
+        color: #f1f5f9 !important;
+    }
+    li[role="option"]:hover *,
+    li[role="option"]:focus *,
+    div[role="option"]:hover *,
+    ul[data-testid="stSelectboxVirtualDropdown"] li:hover *,
+    [role="listbox"] [role="option"]:hover *,
+    [role="listbox"] [role="option"]:focus *,
+    [role="listbox"] [role="option"][aria-selected="true"] * {
         color: #f1f5f9 !important;
     }
     [data-testid="stSidebar"] {
