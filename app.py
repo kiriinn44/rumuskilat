@@ -23,6 +23,28 @@ st.markdown(
     [data-testid="stAppViewContainer"] label {
         color: #e2e8f0;
     }
+    [data-baseweb="select"] > div {
+        background-color: #1e293b !important;
+        border-color: #475569 !important;
+    }
+    [data-baseweb="select"] * {
+        color: #f1f5f9 !important;
+    }
+    [data-baseweb="popover"],
+    [data-baseweb="menu"],
+    [role="listbox"] {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+    }
+    [role="listbox"] [role="option"] {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+    }
+    [role="listbox"] [role="option"]:hover,
+    [role="listbox"] [role="option"][aria-selected="true"] {
+        background-color: #334155 !important;
+        color: #f1f5f9 !important;
+    }
     [data-testid="stSidebar"] {
         background: #101a2d;
     }
