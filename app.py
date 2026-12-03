@@ -6,51 +6,135 @@ from perkakas.konverter_uang import tampilkan_konverter_uang
 from perkakas.kalkulator_diskon import tampilkan_kalkulator_diskon
 from perkakas.hitung_nilai import tampilkan_hitung_nilai
 
-# ===== MENU 1: RUMUSKILAT - CABANG MATEMATIKA =====
-st.sidebar.title("RumusKilat ⚡")
-st.sidebar.write("Belajar Matematika")
+st.set_page_config(page_title="RumusKilat", page_icon="⚡", layout="wide")
 
-menu_rumus = st.sidebar.selectbox("Pilih Cabang Matematika:", [
-    "-- Pilih --",
-    "1. Aritmatika",
-    "2. Geometri"
-])
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
+        color: #172033;
+    }
+    [data-testid="stSidebar"] {
+        background: #101a2d;
+    }
+    [data-testid="stSidebar"] * {
+        color: #e8eefb;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] {
+        background: #1a2840;
+        border: 1px solid #2a3b59;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {
+        font-weight: 700;
+    }
+    [data-testid="stSidebar"] .stButton button {
+        width: 100%;
+        border: 1px solid #354968;
+        border-radius: 9px;
+        background: #22334f;
+        text-align: left;
+        transition: background 150ms ease, border-color 150ms ease;
+    }
+    [data-testid="stSidebar"] .stButton button:hover {
+        background: #30486d;
+        border-color: #82aaff;
+    }
+    .welcome-card {
+        padding: 2rem;
+        border: 1px solid #dce6f5;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 16px 40px rgba(34, 57, 91, 0.08);
+    }
+    .welcome-eyebrow {
+        color: #4263eb;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+    .welcome-card h1 {
+        margin: 0.4rem 0;
+        color: #172033;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+    }
+    .welcome-card p {
+        margin-bottom: 0;
+        color: #56657d;
+        font-size: 1.05rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-st.sidebar.markdown("---") # Garis pemisah
+MENU = {
+    "⚡ RumusKilat": {
+        "keterangan": "Belajar matematika",
+        "halaman": {
+            "Aritmatika": tampilkan_aritmatika,
+            "Geometri": tampilkan_geometri,
+        },
+    },
+    "🧰 Perkakas": {
+        "keterangan": "Alat bantu harian",
+        "halaman": {
+            "Konverter Satuan": tampilkan_konverter,
+            "Konverter Uang": tampilkan_konverter_uang,
+            "Kalkulator Diskon": tampilkan_kalkulator_diskon,
+            "Hitung Nilai": tampilkan_hitung_nilai,
+        },
+    },
+}
 
-# ===== MENU 2: PERKAKAS - DI BAWAHNYA, JUDUL BARU =====
-st.sidebar.title("Perkakas 🧰")
-st.sidebar.write("Alat Bantu Harian")
+if "halaman_aktif" not in st.session_state:
+    st.session_state.halaman_aktif = None
+if "kategori_aktif" not in st.session_state:
+    st.session_state.kategori_aktif = None
 
-menu_perkakas = st.sidebar.selectbox("Pilih Perkakas:", [
-    "-- Pilih --",
-    "1. Konverter Satuan",
-    "2. Konverter Uang",
-    "3. Kalkulator Diskon",
-    "4. Hitung Nilai"
-])
+with st.sidebar:
+    st.title("RumusKilat ⚡")
+    st.caption("Pilih fitur untuk mulai")
 
-# ===== LOGIKA: Mana yang dipilih, itu yang tampil =====
-# Kalau Perkakas dipilih, tampilkan Perkakas. Kalau tidak, tampilkan Rumus.
+    if st.button("🏠 Beranda", key="menu_beranda", use_container_width=True):
+        st.session_state.halaman_aktif = None
+        st.session_state.kategori_aktif = None
 
-if menu_perkakas == "1. Konverter Satuan":
-    tampilkan_konverter()
-elif menu_perkakas == "2. Konverter Uang":
-    tampilkan_konverter_uang()
-elif menu_perkakas == "3. Kalkulator Diskon":
-    tampilkan_kalkulator_diskon()
-elif menu_perkakas == "4. Hitung Nilai":
-    tampilkan_hitung_nilai()
+    for kategori, data in MENU.items():
+        with st.expander(
+            kategori,
+            expanded=st.session_state.kategori_aktif == kategori,
+        ):
+            st.caption(data["keterangan"])
+            for nama_halaman in data["halaman"]:
+                if st.button(
+                    nama_halaman,
+                    key=f"menu_{kategori}_{nama_halaman}",
+                    use_container_width=True,
+                ):
+                    st.session_state.halaman_aktif = nama_halaman
+                    st.session_state.kategori_aktif = kategori
 
-elif menu_rumus == "1. Aritmatika":
-    tampilkan_aritmatika()
-elif menu_rumus == "2. Geometri":
-    tampilkan_geometri()
-
+halaman_terpilih = st.session_state.halaman_aktif
+for data in MENU.values():
+    halaman = data["halaman"].get(halaman_terpilih)
+    if halaman is not None:
+        halaman()
+        break
 else:
-    # Kalau dua-duanya masih "-- Pilih --", tampilkan halaman depan
-    st.title("Selamat Datang di RumusKilat ⚡")
-    st.write("Pilih di kiri bro:")
-    st.write("**Atas** -> Mau belajar Matematika")
-    st.write("**Bawah** -> Mau pakai Perkakas harian")
-    st.info("Contoh: Mau hitung diskon baju di Pasar Situbondo? Pilih Perkakas di bawah.")
+    st.markdown(
+        """
+        <section class="welcome-card">
+            <div class="welcome-eyebrow">Belajar dan berhitung lebih mudah</div>
+            <h1>Selamat datang di RumusKilat ⚡</h1>
+            <p>
+                Pilih materi matematika atau perkakas harian dari menu di sebelah kiri.
+                Semua fitur tersedia dalam satu tempat.
+            </p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
